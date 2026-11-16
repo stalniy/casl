@@ -118,7 +118,7 @@ In the `dist/` directory of the NPM package you will find the published module b
 [webpack]: https://webpack.js.org/
 [typescript]: http://www.typescriptlang.org/
 
-Most official packages use the `dist/esm` and `dist/cjs` layout. `@casl/svelte` publishes ES modules in `dist/esm` and declarations in `dist/types`; it does not publish a CommonJS build.
+Most official packages use the `dist/esm` and `dist/cjs` layout. Some packages may not have CJS version.
 
 ## Webpack
 
