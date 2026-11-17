@@ -1,31 +1,31 @@
-import type { AnyAbility } from '@casl/ability';
+import type { AnyAbility, RawRuleOf } from '@casl/ability';
 import { createSubscriber } from 'svelte/reactivity';
-
-export interface ReactiveAbility<T extends AnyAbility> {
-  can: T['can'];
-  cannot: T['cannot'];
-  relevantRuleFor: T['relevantRuleFor'];
-  update: (...args: Parameters<T['update']>) => void;
-}
 
 export function reactiveAbility<T extends AnyAbility>(ability: T): ReactiveAbility<T> {
   const subscribe = createSubscriber(invalidate => ability.on('updated', invalidate));
 
   return {
-    can: (...args: Parameters<T['can']>) => {
+    can(...args) {
       subscribe();
       return ability.can(...args);
     },
-    cannot: (...args: Parameters<T['cannot']>) => {
+    cannot(...args) {
       subscribe();
       return ability.cannot(...args);
     },
-    relevantRuleFor: (...args: Parameters<T['relevantRuleFor']>) => {
+    relevantRuleFor(...args) {
       subscribe();
       return ability.relevantRuleFor(...args);
     },
-    update: (...args: Parameters<T['update']>) => {
-      (ability.update as (...rules: Parameters<T['update']>) => unknown)(...args);
+    update(rules) {
+      ability.update(rules);
     },
   };
+}
+
+export interface ReactiveAbility<T extends AnyAbility> {
+  can: T['can'];
+  cannot: T['cannot'];
+  relevantRuleFor: T['relevantRuleFor'];
+  update(rules: RawRuleOf<T>[]): void;
 }

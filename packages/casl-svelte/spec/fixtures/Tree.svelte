@@ -1,14 +1,16 @@
 <script>
   import Provider from './Provider.svelte';
   import Reader from './Reader.svelte';
+
   let { ability, nested, capture = () => {} } = $props();
   let first = $state(true);
   let second = $state(true);
   let action = $state('read');
   let subject = $state('Post');
   let field = $state(undefined);
+
   export function replace(value) { ability = value; }
-  export function readers(a, b) { first = a; second = b; }
+  export function toggleReaders(input) { first = input.showFirst; second = input.showSecond; }
   export function check(a, s, f) { action = a; subject = s; field = f; }
 </script>
 

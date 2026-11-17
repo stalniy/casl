@@ -24,13 +24,15 @@
     "access": "public"
   },
   "scripts": {
-    "build.prepare": "rm -rf dist/* && dx tsc",
+    "build.prepare": "rm -rf dist/* && dx tsc -p tsconfig.build.json",
     "build": "npm run build.prepare && dx tsdown",
-    "lint": "dx eslint src/ spec/",
-    "typecheck": "dx tsc -p tsconfig.json --noEmit && dx tsc -p tsconfig.nodenext.json --noEmit",
-    "test": "npm run build && NODE_OPTIONS=--experimental-vm-modules dx jest --config jest.config.cjs",
+    "lint": "dx eslint --parser-options '{\"sourceType\":\"module\"}' src/ spec/",
+    "test": "npm run build && npm run test.types && npm run test.server && npm run test.browser",
     "release.prepare": "npm run lint && NODE_ENV=production npm test",
-    "release": "pnpm publish --tag \"$RELEASE_DIST_TAG\" --publish-branch \"$RELEASE_PUBLISH_BRANCH\""
+    "release": "pnpm publish --tag \"$RELEASE_DIST_TAG\" --publish-branch \"$RELEASE_PUBLISH_BRANCH\"",
+    "test.types": "dx tsc -p tsconfig.json --noEmit",
+    "test.server": "node --test spec/server.spec.ts",
+    "test.browser": "node --conditions=browser --test --import @happy-dom/global-registrator/register.js spec/browser.spec.ts"
   },
   "keywords": [
     "casl",
@@ -48,7 +50,10 @@
   "devDependencies": {
     "@casl/ability": "workspace:*",
     "@casl/dx": "workspace:^",
+    "@happy-dom/global-registrator": "^21.0.4",
     "@types/node": "^26.0.0",
+    "expect": "^30.5.2",
+    "happy-dom": "^21.0.4",
     "svelte": "^5.57.3"
   },
   "files": [
