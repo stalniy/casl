@@ -112,6 +112,59 @@ const accessiblePosts = await prisma.post.findMany({
 })
 ```
 
+### Relationship-based access control (ReBAC)
+
+Prisma relation filters can express permissions based on relationships between records. Suppose a user subscribes to an author to read that author's posts:
+
+<details>
+<summary>Example Prisma schema</summary>
+
+```prisma
+model User {
+  id            Int            @id
+  posts         Post[]
+  subscriptions Subscription[] @relation("Subscriber")
+  subscribers   Subscription[] @relation("SubscribedAuthor")
+}
+
+model Post {
+  id       Int  @id
+  authorId Int
+  author   User @relation(fields: [authorId], references: [id])
+}
+
+model Subscription {
+  subscriberId Int
+  authorId     Int
+  subscriber   User @relation("Subscriber", fields: [subscriberId], references: [id])
+  author       User @relation("SubscribedAuthor", fields: [authorId], references: [id])
+
+  @@id([subscriberId, authorId])
+}
+```
+</details>
+
+Define a rule that follows the post's author to their subscriptions:
+
+```ts
+import { AbilityBuilder } from '@casl/ability';
+import { accessibleBy, createPrismaAbility } from '@casl/prisma';
+
+// AppAbility is defined above.
+async function postsFor(userId: number) {
+  const { can, build } = new AbilityBuilder<AppAbility>(createPrismaAbility);
+  can('read', 'Post', {
+    author: { is: { subscribers: { some: { subscriberId: userId } } } }
+  });
+
+  return prisma.post.findMany({
+    where: accessibleBy(build()).Post
+  });
+}
+```
+
+Pass the authenticated user's ID to `postsFor`. Prisma evaluates the relation in the database, so the query returns posts only from authors the user subscribes to. For in-memory `ability.can` checks, load the related `author.subscribers` data on the subject you check.
+
 ## TypeScript support
 
 The package is written in TypeScript what provides comprehensive IDE hints and compile time validation.
