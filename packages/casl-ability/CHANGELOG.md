@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.1.4](https://github.com/stalniy/casl/compare/@casl/ability@7.1.3...@casl/ability@7.1.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* adds "types" field to package.json to make npm show that package has ts support ([#1416](https://github.com/stalniy/casl/issues/1416)) ([109e29d](https://github.com/stalniy/casl/commit/109e29dadeb8b1d2434c08ad6bf3f03a8076ab70))
+
 ## [7.1.3](https://github.com/stalniy/casl/compare/@casl/ability@7.1.2...@casl/ability@7.1.3) (2026-11-13)
 
 

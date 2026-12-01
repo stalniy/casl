@@ -9,6 +9,13 @@ All notable changes to this project will be documented in this file.
 
 * adds prisma7 support ([#1087](https://github.com/stalniy/casl/issues/1087)) ([8e818c2](https://github.com/stalniy/casl/commit/8e818c297592eea78f038dbabd9d03fef36fd57e))
 
+## [2.2.1](https://github.com/stalniy/casl/compare/@casl/prisma@2.2.0...@casl/prisma@2.2.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* adds "types" field to package.json to make npm show that package has ts support ([#1416](https://github.com/stalniy/casl/issues/1416)) ([109e29d](https://github.com/stalniy/casl/commit/109e29dadeb8b1d2434c08ad6bf3f03a8076ab70))
+
 ## [2.2.0](https://github.com/stalniy/casl/compare/@casl/prisma@2.1.0...@casl/prisma@2.2.0) (2026-10-28)
 
 
