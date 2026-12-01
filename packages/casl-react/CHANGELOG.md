@@ -27,6 +27,13 @@ All notable changes to this project will be documented in this file.
 
 * exports types to support TS ES6 modules ([c818b1a](https://github.com/stalniy/casl/commit/c818b1a84cee6dc2ad78be72db4d1afe0f95b3f1)), closes [#668](https://github.com/stalniy/casl/issues/668)
 
+## [7.1.1](https://github.com/stalniy/casl/compare/@casl/react@7.1.0...@casl/react@7.1.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* adds "types" field to package.json to make npm show that package has ts support ([#1416](https://github.com/stalniy/casl/issues/1416)) ([109e29d](https://github.com/stalniy/casl/commit/109e29dadeb8b1d2434c08ad6bf3f03a8076ab70))
+
 ## [7.1.0](https://github.com/stalniy/casl/compare/@casl/react@7.0.1...@casl/react@7.1.0) (2026-10-28)
 
 
