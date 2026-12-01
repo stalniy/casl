@@ -4,6 +4,7 @@
   "description": "React component for CASL which makes it easy to add permissions in any React application",
   "main": "./dist/esm/index.mjs",
   "type": "module",
+  "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
