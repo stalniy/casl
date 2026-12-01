@@ -18,10 +18,10 @@
   <meta name="msapplication-TileColor" content="#ffffff">
   <meta name="theme-color" content="#ffffff">
   <meta name="keywords" content="casl install, npm, yarn, pnpm, cdn, @casl/ability, semantic versioning, webpack, es modules">
-  <meta name="description" content="How to install CASL — npm, yarn, pnpm, CDN. Requirements, official packages (@casl/ability, mongoose, prisma, angular, react, vue), builds and Webpack.">
+  <meta name="description" content="How to install CASL — npm, yarn, pnpm, CDN. Requirements, official packages (@casl/ability, mongoose, prisma, angular, react, vue, svelte), builds and Webpack.">
 
   <meta property="og:title" content="Installation - CASL">
-  <meta property="og:description" content="How to install CASL — npm, yarn, pnpm, CDN. Requirements, official packages (@casl/ability, mongoose, prisma, angular, react, vue), builds and Webpack.">
+  <meta property="og:description" content="How to install CASL — npm, yarn, pnpm, CDN. Requirements, official packages (@casl/ability, mongoose, prisma, angular, react, vue, svelte), builds and Webpack.">
   <meta property="og:image" content="/v7/app-icons/casl-social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,8 +34,8 @@
   <noscript>
     <style>#prerender-fallback:not([hidden]){display:block}</style>
   </noscript>
-  <script type="module" crossorigin="" src="/v7/assets/index-XdbkNv6V.js"></script>
-  <meta name="casl-build" content="275b59b">
+  <script type="module" crossorigin="" src="/v7/assets/index-D97fnloC.js"></script>
+  <meta name="casl-build" content="f6a187e">
 <link rel="alternate" type="text/markdown" href="/v7/en/guide/install/index.md"></head>
 <body>
   <div id="prerender-fallback"><div class="prerender-navigation"><nav role="navigation" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
@@ -130,6 +130,15 @@
         
       <a itemprop="url" href="/v7/en/package/casl-vue/">
         CASL Vue
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/package/casl-svelte/">
+        CASL Svelte
       </a>
     
         
@@ -342,6 +351,12 @@
       </a>
     </li>
             
+              <li>
+      <a itemprop="url" href="/v7/en/package/casl-svelte/">
+        CASL Svelte
+      </a>
+    </li>
+            
           </ul>
         
           <h3>Cookbook</h3>
@@ -460,6 +475,15 @@
 <td><a href="https://www.npmjs.com/package/@casl/vue" target="_blank" rel="noopener nofollow"><img src="https://img.shields.io/npm/v/@casl/vue.svg" alt="@casl/vue-status"></a></td>
 <td>integration with  <a href="https://vuejs.org" target="_blank" rel="noopener nofollow">Vue</a></td>
 </tr>
+<tr>
+<td>
+      <a itemprop="url" href="/v7/en/package/casl-svelte/">
+        @casl/svelte
+      </a>
+    </td>
+<td><a href="https://www.npmjs.com/package/@casl/svelte" target="_blank" rel="noopener nofollow"><img src="https://img.shields.io/npm/v/@casl/svelte.svg" alt="@casl/svelte-status"></a></td>
+<td>integration with <a href="https://svelte.dev" target="_blank" rel="noopener nofollow">Svelte</a></td>
+</tr>
 </tbody>
 </table>
 </div><h2 id="3rd-party-packages"><a name="3rd-party-packages" class="h-link" href="#"></a>3rd party packages</h2>
@@ -512,7 +536,7 @@ pnpm add @casl/ability
 </tr>
 </tbody>
 </table>
-</div><p>All official packages now use the same <code>dist/esm</code> and <code>dist/cjs</code> layout.</p>
+</div><p>Most official packages use the <code>dist/esm</code> and <code>dist/cjs</code> layout. Some packages may not have CJS version.</p>
 <h2 id="webpack"><a name="webpack" class="h-link" href="#"></a>Webpack</h2>
 <p>Webpack runs ESM JavaScript in a strict mode. The issue is that webpack4 reads only <code>main</code> property of <code>package.json</code> and ignores everything else in <code>resolve.mainFields</code>. All casl related packages, including ucast, distribute CommonJS file in <code>main</code> property. And this results to the next issue:</p>
 <blockquote>

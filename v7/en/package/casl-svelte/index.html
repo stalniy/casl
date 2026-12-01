@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en"><head>
+  <!-- Start Single Page Apps for GitHub Pages -->
+  <script nonce="safari-fix">!function(i){function t(i){if(!i||"?"===i)return null;var t={};return i.slice(1).split("&").forEach(function(i){var n=i.split("=");t[n[0]]=n.slice(1).join("=").replace(/~and~/g,"&")}),t}if(i.search){for(var n=i.pathname,e=i.search,a=0;a<10;){var r=t(e);if(!r||void 0===r.p)break;n=n.replace(/\/$/,"")+(r.p||""),e=r.q?"?"+r.q:"",a+=1}var o=n+e+i.hash;o!==i.pathname+i.search+i.hash&&window.history.replaceState(null,null,o)}}(window.location);</script>
+  <!-- End Single Page Apps for GitHub Pages -->
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://tally.so 'nonce-umami' 'nonce-safari-fix' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api.github.com https://api.npmjs.org; font-src 'self'; frame-src https://tally.so; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>CASL Svelte - CASL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/v7/app-icons/apple-touch-icon.png">
+  <link rel="icon" href="/v7/app-icons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/v7/app-icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/v7/app-icons/favicon-16x16.png">
+  <link rel="manifest" href="/v7/manifest.json">
+  <link rel="mask-icon" href="/v7/app-icons/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="keywords" content="casl svelte, @casl/svelte, Svelte 5 authorization, SvelteKit, provideAbility, useAbility, ReactiveAbility">
+  <meta name="description" content="CASL Svelte — reactive permission checks for Svelte 5 and SvelteKit with typed context, rule updates, and server rendering.">
+
+  <meta property="og:title" content="CASL Svelte - CASL">
+  <meta property="og:description" content="CASL Svelte — reactive permission checks for Svelte 5 and SvelteKit with typed context, rule updates, and server rendering.">
+  <meta property="og:image" content="/v7/app-icons/casl-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="author" content="Serhii Stotskyi">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="/v7/fonts/StardosStencil-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="/v7/global.css">
+  <noscript>
+    <style>#prerender-fallback:not([hidden]){display:block}</style>
+  </noscript>
+  <script type="module" crossorigin="" src="/v7/assets/index-D97fnloC.js"></script>
+  <meta name="casl-build" content="f6a187e">
+<link rel="alternate" type="text/markdown" href="/v7/en/package/casl-svelte/index.md"></head>
+<body>
+  <div id="prerender-fallback"><div class="prerender-navigation"><nav role="navigation" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
+        <ul class="nav">
+      <li class="menu-item-dropdown">
+        <a class="link">Learn</a>
+        <ul class="dropdown expandable">
+      <li class="menu-item">
+        <h4>Documentation</h4>
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/guide/intro/">
+        Guide
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/api/casl-ability/">
+        API
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        <a target="_blank" href="https://github.com/stalniy/casl-examples" rel="nofollow">Examples</a>
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/cookbook/intro/">
+        Cookbook
+      </a>
+    
+        
+      </li>
+    </ul>
+      </li>
+    
+      <li class="menu-item-dropdown">
+        <a class="link">Ecosystem</a>
+        <ul class="dropdown expandable">
+      <li class="menu-item">
+        <h4>Official packages</h4>
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/package/casl-prisma/">
+        CASL Prisma
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/package/casl-mongoose/">
+        CASL Mongoose
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/package/casl-angular/">
+        CASL Angular
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/package/casl-react/">
+        CASL React
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/package/casl-vue/">
+        CASL Vue
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/package/casl-svelte/">
+        CASL Svelte
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        <h4>Help</h4>
+        
+      </li>
+    
+      <li class="menu-item">
+        <a target="_blank" href="https://stackoverflow.com/questions/tagged/casl" rel="nofollow">Ask a question</a>
+        
+      </li>
+    
+      <li class="menu-item">
+        <a target="_blank" href="https://github.com/stalniy/casl/discussions" rel="nofollow">Discussions</a>
+        
+      </li>
+    
+      <li class="menu-item">
+        <h4>News</h4>
+        
+      </li>
+    
+      <li class="menu-item">
+        <a target="_blank" href="https://twitter.com/sergiy_stotskiy" rel="nofollow">Follow on X</a>
+        
+      </li>
+    
+      <li class="menu-item">
+        <a target="_blank" href="https://sergiy-stotskiy.medium.com" rel="nofollow">Blog</a>
+        
+      </li>
+    </ul>
+      </li>
+    
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/consulting/">
+        Consulting
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item-dropdown">
+        <a class="link">About</a>
+        <ul class="dropdown expandable">
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/privacy/">
+        Privacy Policy
+      </a>
+    
+        
+      </li>
+    </ul>
+      </li>
+    
+      <li class="menu-item-dropdown">
+        <a class="link">Support</a>
+        <ul class="dropdown expandable">
+      <li class="menu-item">
+        
+      <a itemprop="url" href="/v7/en/support-casljs/">
+        Support CASL
+      </a>
+    
+        
+      </li>
+    
+      <li class="menu-item">
+        <a target="_blank" href="https://prytulafoundation.org/en/home/support_page" rel="noopener noreferrer">Support Ukraine 🇺🇦</a>
+        
+      </li>
+    </ul>
+      </li>
+    </ul>
+      </nav>
+<nav aria-label="Social links">
+        
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/stalniy/casl" aria-label="GitHub" title="GitHub">
+            
+    <svg aria-labelledby="simpleicons-github-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title id="simpleicons-github-icon" lang="en">GitHub icon</title><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+  
+          </a>
+        
+          <a target="_blank" rel="noopener noreferrer" href="https://x.com/sergiy_stotskiy" aria-label="X" title="X">
+            
+    <svg aria-labelledby="simpleicons-x-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title id="simpleicons-x-icon" lang="en">X icon</title><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg>
+  
+          </a>
+        
+          <a target="_blank" rel="noopener noreferrer" href="https://sstotskiy.medium.com" aria-label="Medium" title="Medium">
+            
+    <svg aria-labelledby="simpleicons-medium-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title id="simpleicons-medium-icon" lang="en">Medium icon</title><path fill="currentColor" d="M2.846 6.36c.03-.295-.083-.586-.303-.784l-2.24-2.7v-.403H7.26l5.378 11.795 4.728-11.795H24v.403l-1.917 1.837c-.165.126-.247.333-.213.538v13.5c-.034.204.048.41.213.537l1.87 1.837v.403h-9.41v-.403l1.937-1.882c.19-.19.19-.246.19-.538V7.794l-5.39 13.688h-.727L4.278 7.794v9.174c-.052.386.076.774.347 1.053l2.52 3.06v.402H0v-.403l2.52-3.06c.27-.278.39-.67.326-1.052V6.36z"></path></svg>
+  
+          </a>
+        
+      </nav>
+<nav>
+        
+          <h3>Guide</h3>
+          <ul>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/guide/install/">
+        Installation
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/guide/intro/">
+        Introduction
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/guide/define-rules/">
+        Define Rules
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/guide/conditions-in-depth/">
+        Conditions in Depth
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/guide/restricting-fields/">
+        Restricting fields access
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/guide/subject-type-detection/">
+        Subject type detection
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/guide/define-aliases/">
+        Define Action Aliases
+      </a>
+    </li>
+            
+          </ul>
+        
+          <h3>Advanced</h3>
+          <ul>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/advanced/typescript/">
+        TypeScript Support
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/advanced/customize-ability/">
+        Customize Ability
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/advanced/debugging-testing/">
+        Debugging and testing
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/advanced/ability-to-database-query/">
+        Ability to database query
+      </a>
+    </li>
+            
+          </ul>
+        
+          <h3>Official Packages</h3>
+          <ul>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/package/casl-prisma/">
+        CASL Prisma
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/package/casl-mongoose/">
+        CASL Mongoose
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/package/casl-angular/">
+        CASL Angular
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/package/casl-react/">
+        CASL React
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/package/casl-vue/">
+        CASL Vue
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/package/casl-svelte/">
+        CASL Svelte
+      </a>
+    </li>
+            
+          </ul>
+        
+          <h3>Cookbook</h3>
+          <ul>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/cookbook/intro/">
+        Cookbook Introduction
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/cookbook/less-confusing-can-api/">
+        Less confusing can API
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/cookbook/claim-authorization/">
+        Claim based Authorization
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/cookbook/cache-rules/">
+        Cache abilities
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/cookbook/roles-with-static-permissions/">
+        Roles with predefined permissions
+      </a>
+    </li>
+            
+              <li>
+      <a itemprop="url" href="/v7/en/cookbook/roles-with-persisted-permissions/">
+        Roles with persisted permissions
+      </a>
+    </li>
+            
+          </ul>
+        
+      </nav></div><main>
+          
+          <div>
+    
+      <article itemscope="" itemtype="http://schema.org/Article">
+        <h1>CASL Svelte</h1>
+        
+        <div class="description md"><h1 id="casl-svelte"><a name="casl-svelte" class="h-link" href="#"></a>@casl/svelte</h1>
+<p><a href="https://badge.fury.io/js/%40casl%2Fsvelte" target="_blank" rel="noopener nofollow"><img src="https://badge.fury.io/js/%40casl%2Fsvelte.svg" alt="@casl/svelte NPM version"></a>
+<a href="https://www.npmjs.com/package/%40casl%2Fsvelte" target="_blank" rel="noopener nofollow"><img src="https://img.shields.io/npm/dm/%40casl%2Fsvelte.svg" alt=""></a>
+<a href="https://github.com/stalniy/casl/discussions" target="_blank" rel="noopener nofollow"><img src="https://img.shields.io/badge/Support-github%20discussions-green?style=flat&amp;link=https://github.com/stalniy/casl/discussions" alt="Support"></a></p>
+<p>This package allows to integrate <a href="https://casl.js.org" target="_blank" rel="noopener nofollow">CASL</a> with <a href="https://svelte.dev" target="_blank" rel="noopener nofollow">Svelte</a> application. So, you can show or hide UI elements based on user ability to see them.</p>
+<h2 id="installation"><a name="installation" class="h-link" href="#"></a>Installation</h2>
+<pre><code class="hljs language-sh">npm install @casl/svelte @casl/ability
+<span class="hljs-comment"># or</span>
+yarn add @casl/svelte @casl/ability
+<span class="hljs-comment"># or</span>
+pnpm add @casl/svelte @casl/ability
+</code></pre>
+<blockquote>
+<p><strong>Important:</strong> requires <code>svelte: ^5.7.0</code></p>
+</blockquote>
+<h2 id="provide-an-ability"><a name="provide-an-ability" class="h-link" href="#"></a>Provide an Ability</h2>
+<p>To provide an ability just define your application Ability types:</p>
+<pre><code data-filename="AppAbility.ts" class="language-ts"><span class="hljs-keyword">import</span> { createMongoAbility, <span class="hljs-keyword">type</span> <span class="hljs-title class_">MongoAbility</span>, <span class="hljs-keyword">type</span> <span class="hljs-title class_">RawRuleOf</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">'@casl/ability'</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">AppAbility</span> = <span class="hljs-title class_">MongoAbility</span>&lt;[<span class="hljs-string">'read'</span> | <span class="hljs-string">'update'</span>, <span class="hljs-string">'Article'</span>]&gt;;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">AppRule</span> = <span class="hljs-title class_">RawRuleOf</span>&lt;<span class="hljs-title class_">AppAbility</span>&gt;[];
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">createAppAbility</span> = (<span class="hljs-params"><span class="hljs-attr">rules</span>: <span class="hljs-title class_">AppRule</span>[]</span>) =&gt;  createMongoAbility&lt;<span class="hljs-title class_">AppAbility</span>&gt;(rules);
+</code></pre>
+<p>Then use <code>provideAbility</code> in the root component. The returned value of this function is a reactive adapter around the supplied Ability.</p>
+<pre><code data-filename="ArticlePage.svelte" class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ts"</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">import</span> { untrack } <span class="hljs-keyword">from</span> <span class="hljs-string">'svelte'</span>;
+  <span class="hljs-keyword">import</span> { provideAbility } <span class="hljs-keyword">from</span> <span class="hljs-string">'@casl/svelte'</span>;
+  <span class="hljs-keyword">import</span> { createAppAbility, type <span class="hljs-title class_">AppRule</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">'./AppAbility.ts'</span>;
+  <span class="hljs-keyword">import</span> <span class="hljs-title class_">ArticleActions</span> <span class="hljs-keyword">from</span> <span class="hljs-string">'./ArticleActions.svelte'</span>;
+
+  <span class="hljs-keyword">let</span> { initialRules }: { <span class="hljs-attr">initialRules</span>: <span class="hljs-title class_">AppRule</span>[] } = $props();
+  <span class="hljs-keyword">const</span> ability = <span class="hljs-title function_">createAppAbility</span>(<span class="hljs-title function_">untrack</span>(<span class="hljs-function">() =&gt;</span> initialRules));
+  <span class="hljs-keyword">const</span> { <span class="hljs-attr">update</span>: updateAbility } = <span class="hljs-title function_">provideAbility</span>(ability);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">ArticleActions</span> /&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">{()</span> =&gt;</span> updateAbility([])}&gt;Clear permissions<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+</code></pre>
+<blockquote>
+<p><code>untrack</code> makes the initial rules capture explicit; later prop changes require an explicit refresh as described below.</p>
+</blockquote>
+<p>Each call to <code>provideAbility</code> creates one <code>Ability</code> adapter. All descendants share that same adapter through context.</p>
+<h2 id="check-permissions"><a name="check-permissions" class="h-link" href="#"></a>Check permissions</h2>
+<p>Use <code>useAbility&lt;AppAbility&gt;()</code> during component initialization. Use native Svelte <code>{#if}</code> blocks for conditional UI:</p>
+<pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- ArticleActions.svelte --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ts"</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">import</span> { useAbility } <span class="hljs-keyword">from</span> <span class="hljs-string">'@casl/svelte'</span>;
+  <span class="hljs-keyword">import</span> type { <span class="hljs-title class_">AppAbility</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">'./AppAbility.ts'</span>;
+
+  <span class="hljs-keyword">const</span> { can, cannot, relevantRuleFor, <span class="hljs-attr">update</span>: updateAbility } = useAbility&lt;<span class="hljs-title class_">AppAbility</span>&gt;();
+  <span class="hljs-keyword">const</span> denialReason = $derived(
+    <span class="hljs-title function_">cannot</span>(<span class="hljs-string">'update'</span>, <span class="hljs-string">'Article'</span>)
+      ? <span class="hljs-title function_">relevantRuleFor</span>(<span class="hljs-string">'update'</span>, <span class="hljs-string">'Article'</span>)?.<span class="hljs-property">reason</span>
+      : <span class="hljs-literal">undefined</span>
+  );
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+{#if can('read', 'Article')}
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/articles"</span>&gt;</span>Read articles<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+{/if}
+{#if can('update', 'Article', 'title')}
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/articles/edit"</span>&gt;</span>Edit title<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+{/if}
+{#if denialReason}
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{denialReason}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+{/if}
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">{()</span> =&gt;</span> updateAbility([])}&gt;Clear permissions<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+</code></pre>
+<p>We can either share <code>AppAbility</code> with consumers to preserve action, subject, field, update rule, and returned rule types or create a small wrapper around it - <code>useAppAbility()</code>.</p>
+<h2 id="update-and-refresh-permissions"><a name="update-and-refresh-permissions" class="h-link" href="#"></a>Update and refresh permissions</h2>
+<p>By either updating <code>Ability</code> adapter or <code>Ability</code> itself, it will cause svelte to re-render affected components. Choose whatever is better from application perspective.</p>
+<pre><code class="hljs language-ts"><span class="hljs-comment">// In the provider component, after creating ability and permissions:</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">refreshPermissions</span>(<span class="hljs-params"><span class="hljs-attr">rules</span>: <span class="hljs-title class_">AppRules</span></span>) {
+  ability.<span class="hljs-title function_">update</span>(rules);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">clearPermissions</span>(<span class="hljs-params"></span>) {
+  permissions.<span class="hljs-title function_">update</span>([]);
+}
+</code></pre>
+<h2 id="reactivity-and-cleanup"><a name="reactivity-and-cleanup" class="h-link" href="#"></a>Reactivity and cleanup</h2>
+<p>All methods of <code>Ability</code> adapter except of <code>update</code> are reactive. So, whenever you use them in components, those components will automatically subscribe to <code>Ability</code> updates, including both views and <code>$derived</code> runes.</p>
+<p>Each adapter shares a single listener while it has tracked readers, even when many descendants call <code>useAbility</code>. The listener is removed after the last reader is destroyed. Readers that become active again see current rules. Calls outside reactive computations read current permissions without creating persistent subscriptions.</p>
+<h2 id="server-rendering-and-svelte-kit"><a name="server-rendering-and-svelte-kit" class="h-link" href="#"></a>Server rendering and SvelteKit</h2>
+<p>Create a separate Ability for each request or independent render tree and call <code>provideAbility</code> during component initialization on both the server and client. A mutable, user-specific module singleton may be shared by server requests and expose one user's authorization state to another. Export <code>createAppAbility</code> and create each instance within its request or component tree instead. See SvelteKit's guidance on <a href="https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server" target="_blank" rel="noopener nofollow">avoiding shared state on the server</a>.</p>
+<p>For hydration, reconstruct the client Ability from permission inputs equivalent to those used for server rendering. Equivalent rules, matchers, subject resolution, and checked data must yield equivalent initial permission results. Initialize the provider before rendering permission-dependent UI on either side.</p>
+<p>SvelteKit may retain layouts across navigation. When permission data changes, explicitly update the retained Ability through the application's refresh flow, or remount its provider when replacing the instance. Initializing from a prop once does not synchronize later prop changes.</p></div>
+      </article>
+      
+      
+      
+      
+      <a itemprop="url" href="/v7/en/package/casl-vue/">
+        
+        CASL Vue
+      
+      </a>
+    
+    
+      
+      
+      <a itemprop="url" href="/v7/en/cookbook/intro/">
+        
+        Cookbook Introduction
+      
+      </a>
+    
+    
+    
+    
+    
+  </div>
+        </main></div>
+  <casl-docs data-rendered-route="/v7/en/package/casl-svelte/"></casl-docs>
+
+
+
+<div hidden="" aria-hidden="true" data-markdown-discovery="">Markdown version of this documentation: /v7/en/package/casl-svelte/index.md</div></body></html>
