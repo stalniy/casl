@@ -58,6 +58,7 @@ typings/
 
 #vscode
 .vscode
+.DS_Store
 
 .pnpm-store
 packages/casl-prisma/dev.db

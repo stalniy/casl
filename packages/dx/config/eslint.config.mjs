@@ -112,6 +112,7 @@ export default defineConfig(
     },
     {
         files: ["**/*.spec.{js,ts}"],
+        ignores: ['packages/casl-svelte/**/*.spec.ts'],
         languageOptions: {
             globals: {
                 ...globals.jest,
