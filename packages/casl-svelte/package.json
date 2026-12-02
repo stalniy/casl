@@ -1,6 +1,6 @@
 {
   "name": "@casl/svelte",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Svelte 5 integration for CASL authorization",
   "main": "./dist/esm/index.mjs",
   "type": "module",
