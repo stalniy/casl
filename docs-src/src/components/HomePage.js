@@ -244,7 +244,7 @@ HomePage.styles = [
     .integrations {
       box-sizing: border-box;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(56px, 1.3fr) repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(56px, 1.3fr) repeat(4, minmax(0, 1fr));
       padding: 5px 3px;
       border: 1px solid #d5e0e8;
       border-radius: 7px;

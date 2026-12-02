@@ -9,6 +9,7 @@ import mikroormIcon from '../assets/integrations/mikroorm.png';
 import angularIcon from '../assets/integrations/angular.svg';
 import reactIcon from '../assets/integrations/react.svg';
 import vueIcon from '../assets/integrations/vue.svg';
+import svelteIcon from '../assets/integrations/svelte.svg';
 
 const ucastGuide = 'https://github.com/stalniy/ucast/blob/main/packages/sql/README.md';
 
@@ -31,4 +32,5 @@ export const frontendIntegrations = [
   { name: 'Angular', icon: angularIcon, page: 'package/casl-angular' },
   { name: 'React', icon: reactIcon, page: 'package/casl-react' },
   { name: 'Vue', icon: vueIcon, page: 'package/casl-vue' },
+  { name: 'Svelte', icon: svelteIcon, url: 'https://casl.js.org/v7/en/package/casl-svelte/' },
 ];
