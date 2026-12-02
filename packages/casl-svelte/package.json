@@ -44,7 +44,7 @@
   "author": "Sergii Stotskyi <sergiy.stotskiy@gmail.com>",
   "license": "MIT",
   "peerDependencies": {
-    "@casl/ability": "^7.1.3",
+    "@casl/ability": "^6.0.0 || ^7.0.0",
     "svelte": "^5.7.0"
   },
   "devDependencies": {
