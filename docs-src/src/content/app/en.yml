@@ -2,7 +2,7 @@ name: CASL
 privacy: Privacy
 analyticsConsent:
   title: Help improve the documentation
-  description: Allow cookieless analytics to measure page visits and search terms? Analytics stays off unless you accept. You can change your choice in the footer.
+  description: Allow cookieless analytics to measure page visits, search terms, and integration link clicks? Analytics stays off unless you accept. You can change your choice in the footer.
   accept: Accept
   reject: Reject
   settings: Analytics preferences
@@ -15,6 +15,7 @@ hero:
     Enforce them everywhere.
   description: |-
     Authorization across your frontend, backend, and database. One shared policy model, without additional infrastructure.
+  integrations: Integrates with your stack
 copyright: !md |
   Released under the [**MIT License**](https://opensource.org/licenses/MIT)@{rel="nofollow"}
   Copyright © 2017-%{year} [Serhii Stotskyi](https://www.linkedin.com/in/serhii-stotskyi-b747ba23/)
