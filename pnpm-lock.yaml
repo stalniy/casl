@@ -6,7 +6,7 @@ settings:
 
 overrides:
   minimatch@3>brace-expansion: 5.1.0
-  minimatch@10>brace-expansion: 5.0.13
+  minimatch@10>brace-expansion: 5.1.0
   postcss@8>nanoid: 6.0.2
 
 importers:
@@ -7636,7 +7636,7 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.0.13
+      brace-expansion: 5.1.0
 
   minimatch@11.0.8:
     dependencies:
