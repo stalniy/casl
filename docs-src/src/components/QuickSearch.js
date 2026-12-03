@@ -144,7 +144,7 @@ export default class QuickSearch extends LitElement {
 
       if (!results.length) {
         trackEvent('search', {
-          search_term: query,
+          search_term: query?.slice(0, 50),
         });
       }
     } catch {

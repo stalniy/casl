@@ -1,11 +1,13 @@
 name: CASL
 privacy: Privacy
-analyticsConsent:
-  title: Help improve the documentation
-  description: Allow cookieless analytics to measure page visits, search terms, video engagement, and consulting interactions? Analytics stays off unless you accept. You can change your choice in the footer.
-  accept: Accept
-  reject: Reject
-  settings: Analytics preferences
+analytics:
+  settings: Analytics preference
+  title: Privacy & Analytics
+  description: CASL uses privacy-friendly, cookieless analytics to understand how developers use the documentation and identify areas for improvement. Analytics data is not used for advertising or cross-site tracking.
+  toggle: Usage analytics
+  help: You can disable analytics at any time.
+  browserSignal: Your browser has enabled Global Privacy Control or Do Not Track. Analytics is off.
+  close: Close
 updateAvailable: !md |
   An update is available, **click here to refresh**.
 hero:

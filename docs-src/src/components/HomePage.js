@@ -74,7 +74,7 @@ export default class HomePage extends LitElement {
   }
 
   _renderIntegration(integration, expanded = false) {
-    const trackDocs = () => trackEvent('integration_docs_open', { technology: name });
+    const trackDocs = () => trackEvent('integration_docs_open', { technology: integration.name });
     const content = this._renderIntegrationContent(integration, expanded);
 
     return integration.url ? html`
@@ -381,7 +381,9 @@ HomePage.styles = [
     .expanded-integration-link:hover { background: #edf5fa; }
 
     @media (prefers-reduced-motion: no-preference) {
-      .expanded-integration-link { animation: expand-sql 150ms ease-out var(--delay, 0ms) backwards; }
+      .expanded-integration-link {
+        animation: expand-sql 150ms ease-out var(--delay, 0ms) backwards;
+      }
 
       @keyframes expand-sql {
         from {
