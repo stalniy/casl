@@ -23,7 +23,7 @@ export default class SocialLinks extends LitElement {
         ${menu.social.map(item => html`
           <a href="${item.url}" target="_blank" rel="noopener noreferrer"
             aria-label="${item.label}" title="${item.label}"
-            @click="${() => trackEvent('social_link_click', { platform: item.icon, url: item.url })}">
+            @click="${() => trackEvent('social_link_click', { platform: item.icon })}">
             ${ICONS[item.icon]}
           </a>
         `)}
