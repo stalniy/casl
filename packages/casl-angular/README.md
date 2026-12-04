@@ -300,6 +300,12 @@ import { AppAbility } from './services/AppAbility';
 export class AppModule {}
 ```
 
+## Examples
+
+See how to add role-based permissions to an Angular app.
+
+- [Angular todo app](https://github.com/stalniy/casl-examples/tree/master/packages/angular-todo)
+
 ## Want to help?
 
 Want to file a bug, contribute some code, or improve documentation? Excellent! Read up on guidelines for [contributing].

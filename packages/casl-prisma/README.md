@@ -283,6 +283,13 @@ If you'd like to help us sustain our community and project, consider [to become 
 
 > See [Support CASL](https://casl.js.org/v7/en/support-casljs) for details
 
+## Examples
+
+See how to enforce permissions in a Fastify API backed by Prisma.
+
+- [Fastify blog API with Prisma](https://github.com/stalniy/casl-examples/tree/master/packages/fastify-prisma-blog)
+
+
 ## License
 
 [MIT License](http://www.opensource.org/licenses/MIT)

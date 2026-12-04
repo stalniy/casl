@@ -133,6 +133,11 @@ CASL checks are quite fast, thanks to underlying rule index structure. The estim
 | Check by action and subject type (e.g., `ability.can('read', 'Todo')`) | O(1) | |
 | Check by action and subject object (e.g., `ability.can('read', todo)`) | O(m + k) + O(p) | m - amount of rules for the same pair of action and subject; k - amount of operators in conditions; O(p) - complexity of used operators (e.g., `$in` implementation is more complex than `$lt`) |
 
+## Examples
+
+You can find example applications in the [CASL Examples repository](https://github.com/stalniy/casl-examples).
+
+
 ## Want to help?
 
 Want to file a bug, contribute some code, or improve documentation? Excellent! Read up on guidelines for [contributing]
