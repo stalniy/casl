@@ -408,6 +408,13 @@ export default {
 
 > See [Define rules](https://casl.js.org/v7/en/guide/define-rules) to get more information of how to define `Ability`.
 
+## Examples
+
+See how to use CASL in a Vue todo app and a blog served by a REST API.
+
+- [Vue todo app](https://github.com/stalniy/casl-examples/tree/master/packages/vue-todo)
+- [Vue blog app](https://github.com/stalniy/casl-examples/tree/master/packages/vue-blog)
+
 ## Want to help?
 
 Want to file a bug, contribute some code, or improve documentation? Excellent! Read up on guidelines for [contributing].

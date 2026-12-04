@@ -268,6 +268,13 @@ const posts = React.useMemo(() => getPosts(ability), [ability.rules]);
 // ✅ calling ability.update will update the list of posts
 ```
 
+## Examples
+
+See how to use CASL in a React todo app and a blog served by a REST API.
+
+- [React todo app](https://github.com/stalniy/casl-examples/tree/master/packages/react-todo)
+- [React blog app](https://github.com/stalniy/casl-examples/tree/master/packages/react-blog)
+
 ## Want to help?
 
 Want to file a bug, contribute some code, or improve documentation? Excellent! Read up on guidelines for [contributing].
