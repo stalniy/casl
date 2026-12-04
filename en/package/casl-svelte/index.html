@@ -34,8 +34,8 @@
   <noscript>
     <style>#prerender-fallback:not([hidden]){display:block}</style>
   </noscript>
-  <script type="module" crossorigin="" src="/v7/assets/index-B7qPHP0h.js"></script>
-  <meta name="casl-build" content="8086283">
+  <script type="module" crossorigin="" src="/v7/assets/index-DCPzY1ih.js"></script>
+  <meta name="casl-build" content="9f743e8">
 <link rel="alternate" type="text/markdown" href="/v7/en/package/casl-svelte/index.md"></head>
 <body>
   <div id="prerender-fallback"><div class="prerender-navigation"><nav role="navigation" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
@@ -494,7 +494,20 @@ pnpm add @casl/svelte @casl/ability
 <h2 id="server-rendering-and-svelte-kit"><a name="server-rendering-and-svelte-kit" class="h-link" href="#"></a>Server rendering and SvelteKit</h2>
 <p>Create a separate Ability for each request or independent render tree and call <code>provideAbility</code> during component initialization on both the server and client. A mutable, user-specific module singleton may be shared by server requests and expose one user's authorization state to another. Export <code>createAppAbility</code> and create each instance within its request or component tree instead. See SvelteKit's guidance on <a href="https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server" target="_blank" rel="noopener nofollow">avoiding shared state on the server</a>.</p>
 <p>For hydration, reconstruct the client Ability from permission inputs equivalent to those used for server rendering. Equivalent rules, matchers, subject resolution, and checked data must yield equivalent initial permission results. Initialize the provider before rendering permission-dependent UI on either side.</p>
-<p>SvelteKit may retain layouts across navigation. When permission data changes, explicitly update the retained Ability through the application's refresh flow, or remount its provider when replacing the instance. Initializing from a prop once does not synchronize later prop changes.</p></div>
+<p>SvelteKit may retain layouts across navigation. When permission data changes, explicitly update the retained Ability through the application's refresh flow, or remount its provider when replacing the instance. Initializing from a prop once does not synchronize later prop changes.</p>
+<h2 id="examples"><a name="examples" class="h-link" href="#"></a>Examples</h2>
+<p>See how to use CASL in a SvelteKit blog served by a REST API.</p>
+<ul>
+<li><a href="https://github.com/stalniy/casl-examples/tree/feat/svelte-blog/packages/svelte-blog" target="_blank" rel="noopener nofollow">SvelteKit blog app</a></li>
+</ul>
+<h2 id="want-to-help"><a name="want-to-help" class="h-link" href="#"></a>Want to help?</h2>
+<p>Want to file a bug, contribute some code, or improve documentation? Excellent! Read up on guidelines for <a href="https://github.com/stalniy/casl/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener nofollow">contributing</a>.</p>
+<p>If you'd like to help us sustain our community and project, consider <a href="https://opencollective.com/casljs/contribute" target="_blank" rel="noopener nofollow">to become a financial contributor on Open Collective</a></p>
+<blockquote>
+<p>See <a href="https://casl.js.org/v7/en/support-casljs" target="_blank" rel="noopener nofollow">Support CASL</a> for details</p>
+</blockquote>
+<h2 id="license"><a name="license" class="h-link" href="#"></a>License</h2>
+<p><a href="http://www.opensource.org/licenses/MIT" target="_blank" rel="noopener nofollow">MIT License</a></p></div>
       </article>
       
       

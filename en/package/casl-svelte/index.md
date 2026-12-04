@@ -122,3 +122,23 @@ Create a separate Ability for each request or independent render tree and call `
 For hydration, reconstruct the client Ability from permission inputs equivalent to those used for server rendering. Equivalent rules, matchers, subject resolution, and checked data must yield equivalent initial permission results. Initialize the provider before rendering permission-dependent UI on either side.
 
 SvelteKit may retain layouts across navigation. When permission data changes, explicitly update the retained Ability through the application's refresh flow, or remount its provider when replacing the instance. Initializing from a prop once does not synchronize later prop changes.
+
+## Examples
+
+See how to use CASL in a SvelteKit blog served by a REST API.
+
+- [SvelteKit blog app](https://github.com/stalniy/casl-examples/tree/feat/svelte-blog/packages/svelte-blog)
+
+## Want to help?
+
+Want to file a bug, contribute some code, or improve documentation? Excellent! Read up on guidelines for [contributing].
+
+If you'd like to help us sustain our community and project, consider [to become a financial contributor on Open Collective](https://opencollective.com/casljs/contribute)
+
+> See [Support CASL](https://casl.js.org/v7/en/support-casljs) for details
+
+## License
+
+[MIT License](http://www.opensource.org/licenses/MIT)
+
+[contributing]: https://github.com/stalniy/casl/blob/main/CONTRIBUTING.md

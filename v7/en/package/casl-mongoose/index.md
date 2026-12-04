@@ -367,6 +367,13 @@ If you'd like to help us sustain our community and project, consider [to become 
 
 > See [Support CASL](https://casl.js.org/v7/en/support-casljs) for details
 
+## Examples
+
+See how to enforce permissions in blog APIs backed by Mongoose.
+
+- [Express blog API with Mongoose](https://github.com/stalniy/casl-examples/tree/master/packages/express-blog)
+- [FeathersJS blog API with Mongoose](https://github.com/stalniy/casl-examples/tree/master/packages/feathersjs-blog)
+
 ## License
 
 [MIT License](http://www.opensource.org/licenses/MIT)
