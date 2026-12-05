@@ -2,8 +2,8 @@ import { html, css } from 'lit-element';
 import I18nElement from './I18nElement.js';
 import { t, ut } from '../directives/i18n.js';
 import { t as translate } from '../services/i18n.js';
-import { mdCss, pageCss, codeCss, gridCss } from '../styles/index.js';
-import { projects as caslProjects } from '../partials/caslAdoption.js';
+import { mdCss, pageCss, codeCss } from '../styles/index.js';
+import adoptionTemplate from '../partials/caslAdoption.js';
 import { setPageMeta } from '../services/meta.js';
 import router from '../services/router.js';
 import { tryToNavigateElement, scrollToSectionIn } from '../hooks/scrollToSection.js';
@@ -147,18 +147,7 @@ export default class ConsultingPage extends I18nElement {
               <p><a href="https://api.npmjs.org/downloads/point/last-month/@casl/ability" target="_blank" rel="noopener nofollow"><strong>${t('consulting.proof.downloads')}</strong><span>${t('consulting.proof.downloadsLabel')}</span></a></p>
               <p><a href="https://github.com/stalniy/casl/stargazers" target="_blank" rel="noopener nofollow"><strong>${t('consulting.proof.stars')}</strong><span>${t('consulting.proof.starsLabel')}</span></a></p>
             </div>
-            <section class="adoption-proof" aria-labelledby="casl-adoption-title">
-              <h3 id="casl-adoption-title">${t('consulting.proof.adoptionTitle')}</h3>
-              <div class="lead">${t('consulting.proof.adoptionDescription')}</div>
-              <ul class="adoption-text-projects">
-                ${caslProjects.map((project, index) => html`
-                  <li>
-                    ${index ? html`<span aria-hidden="true">·</span>` : ''}
-                    <a href="${project.url}" target="_blank" rel="noopener noreferrer">${project.name}</a>
-                  </li>
-                `)}
-              </ul>
-            </section>
+            ${adoptionTemplate({ adoptionEvidenceType: 'projects' })}
             <div class="ecosystem-recognition">
               <section aria-labelledby="ecosystem-recognition-title">
                 <h3 id="ecosystem-recognition-title">${t('consulting.proof.ecosystemTitle')}</h3>
@@ -301,11 +290,17 @@ ConsultingPage.styles = [
   pageCss,
   mdCss,
   codeCss,
-  gridCss,
+  adoptionTemplate.styles,
   css`
-  :host { display: block; padding-bottom: 30px; }
+  :host {
+    --consulting-width: 1120px;
+    --consulting-gutter: 6px;
+    display: block;
+    container-type: inline-size;
+    padding-bottom: 30px;
+  }
 
-  :host article { max-width: 1120px; margin: auto; padding: 20px 6px 0; }
+  :host article { max-width: var(--consulting-width); margin: auto; padding: 20px var(--consulting-gutter) 0; }
   :host article > h1 {
     max-width: 900px;
     margin: 10px 0 16px;
@@ -326,12 +321,11 @@ ConsultingPage.styles = [
   .consulting h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 14px; cursor: auto; }
   .consulting h3::before { content: none; }
   .consulting a, .consulting app-link { color: #175d82; }
-  .consulting a:focus-visible, .consulting summary:focus-visible { outline: 3px solid #175d82; outline-offset: 4px; }
+  .consulting a:focus-visible { outline: 3px solid #175d82; outline-offset: 4px; }
   .consulting .caption { font-size: .82rem; color: #52616c; line-height: 1.5; }
   .consulting .eyebrow { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .1em; color: #526575; margin-bottom: 10px; }
   .consulting .consulting-hero { max-width: 850px; }
 
-  .adoption-proof .lead,
   .consulting-hero .lead {
     font-size: 1.1rem;
     color: #435764;
@@ -339,31 +333,29 @@ ConsultingPage.styles = [
     line-height: 1.5;
   }
   .consulting .consulting-hero consulting-cta { max-width: 100%; margin: 8px 0 0; }
-  .consulting .consulting-hero > p:has(consulting-cta) { display: inline-block; margin-block: 0; }
-  .consulting .consulting-hero > p:has(a) { display: block; margin-left: 0; }
-  .consulting details { border-top: 1px solid #d9e2e8; margin: 16px 0; padding-top: 14px; font-size: .9rem; }
-  .consulting summary { cursor: pointer; color: #175d82; padding: 4px 0; }
-  .consulting details > p { max-width: 850px; }
-  .consulting .takeaway { font-weight: 600; line-height: 1.6; padding-left: 18px; border-left: 3px solid #81a2be; }
   .consulting .proof-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
   .consulting .proof-metrics > p { margin: 0; border-left: 3px solid #aec6d5; padding-left: 10px; min-width: 0; }
   .consulting .proof-metrics a { text-decoration: none; display: block; color: #202428; }
   .consulting .proof-metrics a:hover { text-decoration: underline; }
   .consulting .proof-metrics strong { display: block; font-size: clamp(1.35rem, 5.5vw, 1.65rem); letter-spacing: -.035em; line-height: 1.3; }
   .consulting .proof-metrics span { display: block; font-size: .8125rem; color: #526575; text-wrap: pretty; }
-  .consulting .adoption-proof { margin-top: 24px; }
-  .consulting .adoption-proof > h3 { margin: 0; font-size: 1.15rem; color: #202428; }
-  .consulting .adoption-logos { display: grid; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 16px 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .consulting .adoption-logos a { display: flex; align-items: center; justify-content: center; flex: 0 1 220px; max-width: 100%; min-height: 44px; min-width: 0; }
-  .consulting .adoption-logos img { display: block; width: auto; max-width: 100%; height: clamp(20px, 5.5vw, 28px); object-fit: contain; }
-  .consulting .adoption-text-projects { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .35rem .5rem; padding: 0; margin: 0 0 24px; list-style: none; color: #555; font-size: .9375rem; }
-  .consulting .adoption-text-projects li { display: flex; align-items: center; gap: .5rem; }
-  .consulting .adoption-text-projects a { color: inherit; text-decoration: none; }
-  .consulting .adoption-text-projects a:hover { text-decoration: underline; }
-  .adoption-proof .lead {
-    margin-top: 10px;
+  .consulting .adoption {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    margin-block: 24px 0;
+    /* Extend to the host edges while keeping the content aligned with the article. */
+    margin-inline: calc((100% - 100cqi) / 2);
+    padding: 24px max(var(--consulting-gutter), calc((100cqi - var(--consulting-width)) / 2));
+    border-block: 1px solid #d9e2e8;
+    text-align: left;
   }
-  .consulting .ecosystem-recognition { display: grid; grid-template-columns: 1fr; gap: 24px; padding-top: 24px; border-top: 1px solid #d9e2e8; }
+  .consulting .adoption h2 { border: 0; padding: 0; margin-bottom: 12px; font-size: 1.15rem; cursor: auto; }
+  .consulting .adoption-metrics { justify-content: flex-start; gap: 12px 24px; margin: 0; }
+  .consulting .adoption-metrics strong { color: #202428; font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.035em; }
+  .consulting .adoption-metrics span { color: #526575; font-size: .9rem; }
+  .consulting .adoption-projects a { font-size: .9375rem; text-decoration: underline; }
+  .consulting .adoption a:focus-visible { outline-offset: 2px; }
+  .consulting .ecosystem-recognition { display: grid; grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
   .consulting .ecosystem-recognition h3, .consulting .ucast-flow figcaption { font-size: 1rem; font-weight: 600; color: #526575; margin: 0 0 12px; line-height: 1.4; }
   .consulting .ecosystem-links { list-style: none; padding: 0; margin: 0; font-size: .82rem; color: #52616c; line-height: 1.6; }
   .consulting .ecosystem-links li + li { margin-top: 8px; }
@@ -373,8 +365,8 @@ ConsultingPage.styles = [
   .consulting .filter-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; text-align: center; }
   .consulting .filter-flow > span { padding: 8px 4px; border: 1px solid #d4dfe6; border-radius: 5px; font-size: .82rem; }
   .consulting .filter-flow .highlight-node { background: #edf3f6; border-color: #b9cedb; color: #175d82; font-weight: 600; }
-  .consulting .filter-flow b, .consulting .decision-flow b, .consulting .mini-flow b { color: #668ba2; }
-  .consulting .architecture-comparison, .consulting .relationship-options, .consulting .engagement-comparison, .consulting .team-summary { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .consulting .filter-flow b { color: #668ba2; }
+  .consulting .architecture-comparison, .consulting .engagement-comparison, .consulting .team-summary { display: grid; grid-template-columns: 1fr; gap: 24px; }
   .carousel-controls { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 12px; border: 1px solid #b9cedb; border-radius: 8px; background: #edf3f6; }
   .carousel-controls button { padding: 8px 18px; border: 0; border-radius: 5px; background: transparent; color: #435764; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
   .carousel-controls button[aria-pressed="true"] { background: #175d82; color: #fff; }
@@ -444,22 +436,8 @@ ConsultingPage.styles = [
   .consulting .consistent .layer:nth-child(even)::before { right: auto; left: -13px; }
   .consulting .consistent .layer code { background: #edf3f6; color: #175d82; }
   .consulting .consistent .layer small { display: inline; color: #52616c; margin: 0 0 0 8px; }
-  .consulting .architecture-takeaway { margin-top: 18px; font-size: .9rem; }
-  .consulting .architecture-takeaway .caption { font-weight: 400; margin: 4px 0 0; }
   .consulting .ui-layer { border-style: dashed; }
   .consulting .section-intro { margin-bottom: 12px; }
-  .consulting .relationship-figure { margin: 0 0 24px; border: 1px solid #d4dfe6; border-radius: 10px; padding: 20px; }
-  .consulting .relationship-figure figcaption { font-weight: 600; margin-bottom: 20px; }
-  .consulting .resource-graph { display: grid; grid-template-columns: 1fr; align-items: center; gap: 8px; text-align: center; }
-  .consulting .resource-graph > span { padding: 10px; background: #edf3f6; border: 1px solid #b9cedb; border-radius: 6px; font-size: .9rem; font-weight: 600; width: 100%; }
-  .consulting .resource-graph > small { font-size: .65rem; color: #526575; }
-  .consulting .resource-graph > small b { display: inline-block; transform: rotate(90deg); }
-  .consulting .relationship-figure .caption { margin: 18px 0 0; }
-  .consulting .relationship-options > div { padding: 24px; background: #f4f6f8; border-radius: 8px; }
-  .consulting .relationship-options p { font-size: .9rem; margin: 18px 0 0; }
-  .consulting .mini-flow { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .85rem; text-align: center; }
-  .consulting .mini-flow > span { padding: 6px 10px; border: 1px solid #c7d5df; border-radius: 4px; background: #fff; width: 100%; }
-  .consulting .mini-flow code { color: #175d82; white-space: normal; overflow-wrap: anywhere; padding: 8px; background: #e5eef4; }
   .consulting .engagement { border: 1px solid #c8d6df; border-radius: 10px; padding: 20px; }
   .consulting .engagement.implementation { border-top: 3px solid #175d82; padding-top: 26px; background: #f5f8fa; }
   .consulting .engagement-steps { list-style: none; padding: 0; counter-reset: step; margin: 24px 0; }
@@ -479,10 +457,6 @@ ConsultingPage.styles = [
     .consulting .engagement-steps li:last-child { padding-bottom: 0; }
     .consulting .engagement-outcome { padding-top: 14px; }
   }
-  .consulting .decision-flow { display: flex; align-items: center; gap: 10px; background: #f1f5f7; padding: 20px; border-radius: 8px; font-size: .9rem; flex-direction: column; text-align: center; }
-  .consulting .decision-flow b { transform: rotate(90deg); }
-  .consulting .decision-flow span { flex: 1; }
-  .consulting .decision-flow strong { flex: 1; color: #175d82; }
   .consulting .team-profile { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; }
   .consulting .team-profile h3 { margin-top: 0; }
   .consulting .team-portrait { width: 104px; height: 104px; border-radius: 50%; overflow: hidden; }
@@ -505,22 +479,19 @@ ConsultingPage.styles = [
   }
 
   @media (min-width: 768px) {
+    :host { --consulting-gutter: 20px; }
     .carousel-controls { display: none; }
     .consulting .section-intro { margin-bottom: 1em; }
     .page-eyebrow .eyebrow-detail { display: inline; }
     :host article > h1 { font-size: clamp(2rem, 4.6vw, 2.9rem); line-height: 1.1; margin: 12px 0 24px; }
     .consulting .consulting-hero .lead { font-size: 1.25rem; line-height: inherit; margin-bottom: 10px; }
     .consulting .consulting-hero consulting-cta { max-width: none; margin: 1rem 0; }
-    .consulting .adoption-proof { margin-top: 32px; }
-    .consulting .adoption-proof > h3 { font-size: 1.35rem; }
-    .consulting .adoption-logos { display: flex; grid-template-columns: none; gap: 24px 64px; padding: 28px 0; }
-    .consulting .adoption-logos a { min-width: auto; max-width: 42%; min-height: 76px; }
-    .consulting .adoption-logos img { width: 220px; height: 56px; }
-    .consulting .ecosystem-recognition { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; }
-    :host article { padding: 48px 20px 0; }
+    .consulting .adoption, .consulting .ecosystem-recognition { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; }
+    .consulting .adoption { margin-top: 32px; padding-block: 28px; }
+    :host article { padding-top: 48px; }
     .consulting > h2 { margin-top: 56px; padding-top: 32px; }
     .consulting-hero + h2 { margin-top: 56px; padding-top: 32px; margin-bottom: 24px; }
-    .consulting .architecture-comparison, .consulting .relationship-options, .consulting .engagement-comparison, .consulting .team-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .consulting .architecture-comparison, .consulting .engagement-comparison, .consulting .team-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .consulting .proof-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .consulting .proof-metrics > p { min-width: auto; padding-left: 20px; }
     .consulting .proof-metrics strong { font-size: clamp(1.9rem, 4vw, 2.9rem); }
@@ -542,20 +513,10 @@ ConsultingPage.styles = [
     .consulting .consistent .layer::before { right: -9px; left: auto; width: 8px; border-top-width: 2px; }
     .consulting .consistent .layer:nth-child(even)::before { right: auto; left: -9px; }
     .consulting .consistent .layer small { display: block; margin: 6px 0 0; }
-    .consulting .relationship-figure { padding: 24px; }
     .consulting .engagement { padding: 28px; }
-    .consulting .decision-flow { flex-direction: row; text-align: inherit; gap: 14px; }
-    .consulting .decision-flow b { transform: none; }
     .consulting .consulting-contact { padding: 32px; }
-    .consulting .consulting-hero > p:has(a) { display: inline-block; margin-left: 22px; }
 
     .tablet { display: block; }
     consulting-cta { display: inline-block; }
-  }
-
-  @media (min-width: 1024px) {
-    .consulting .resource-graph { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr; }
-    .consulting .resource-graph > small b { display: inline; transform: none; }
-    .consulting .resource-graph > span { width: auto; padding: 16px 8px; }
   }
 `];
