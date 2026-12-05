@@ -140,11 +140,12 @@ video:
 
 adoption:
   title: By the numbers
-  projectsTitle: Built with CASL
+  projectsTitle: From open source to enterprise
   githubDependents: GitHub repositories
   npmDependents: NPM packages
-  projects: Real-world projects using CASL
-  contribute: Using CASL? Showcase your project
+  description: !md |
+    Used by **2,000+** GitHub organizations and **dozens** of commercial applications.
+  contribute: Using CASL in production? Showcase your project
 
 home:
   evolution:
