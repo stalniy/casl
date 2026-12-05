@@ -109,7 +109,7 @@ export default defineConfig(({ mode }) => {
       ...(mode === 'production' ? [
 
         VitePWA({
-          registerType: 'prompt',
+          registerType: 'autoUpdate',
           injectRegister: null,
           manifest: false,
           workbox: {
