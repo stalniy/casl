@@ -6,8 +6,6 @@ analyticsConsent:
   accept: Accept
   reject: Reject
   settings: Analytics preferences
-updateAvailable: !md |
-  An update is available, **click here to refresh**.
 hero:
   heading: AUTHORIZATION FOR THE ENTIRE TYPESCRIPT STACK
   title: |-

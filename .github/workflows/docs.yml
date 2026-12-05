@@ -96,6 +96,9 @@ jobs:
     - name: Test analytics consent and search
       working-directory: docs-src
       run: node --test tools/analytics.test.mjs tools/quickSearch.test.mjs
+    - name: Test service worker updates in Chrome
+      working-directory: docs-src
+      run: node --test tools/serviceWorker.browser.test.mjs
     - name: Build documentation
       working-directory: docs-src
       env:

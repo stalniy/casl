@@ -1,105 +1,45 @@
-// Service worker registration for Vite PWA
-const { navigator, location } = window;
-const isLocalhost = location.hostname === 'localhost'
-  || location.hostname === '[::1]'
-  || location.hostname.match(/^127(?:\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}$/);
-const isSupportedServiceWorker = 'serviceWorker' in navigator;
+const UPDATE_INTERVAL_MS = 5 * 60 * 1000;
 
-const log = (...args) => console.log(...args); // eslint-disable-line no-console
-
-function notifyAboutNewWorker(worker, config) {
-  if (!worker) {
+export function register() {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) {
     return;
   }
 
-  worker.onstatechange = () => {
-    log('new worker state', worker.state);
-
-    if (worker.state !== 'installed') {
-      return;
-    }
-
-    if (navigator.serviceWorker.controller) {
-      log('New content is available and will be used when all '
-        + 'tabs for this page are closed.');
-
-      if (config && config.onUpdate) {
-        config.onUpdate(worker);
-      }
-    } else {
-      log('Content is cached for offline use.');
-
-      if (config && config.onSuccess) {
-        config.onSuccess(worker);
-      }
-    }
-  };
+  if (document.readyState === 'complete') {
+    registerWorker();
+  } else {
+    window.addEventListener('load', registerWorker, { once: true });
+  }
 }
 
-function registerValidSW(swUrl, config) {
-  let isRefreshing = false;
+async function registerWorker() {
+  const { serviceWorker } = navigator;
+  const swUrl = new URL(`${import.meta.env.BASE_URL_PATH}/sw.js`, location.origin);
+  let controller = serviceWorker.controller;
 
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!isRefreshing) {
-      isRefreshing = true;
+  function reloadOnUpdate() {
+    const next = serviceWorker.controller;
+    const updated = controller?.scriptURL === swUrl.href && next?.scriptURL === swUrl.href
+      && next !== controller;
+    controller = next;
+
+    if (updated) {
+      serviceWorker.removeEventListener('controllerchange', reloadOnUpdate);
       location.reload();
     }
-  });
-
-  return navigator.serviceWorker.register(swUrl)
-    .then((registration) => {
-      log('service worker is registered');
-      registration.onupdatefound = () => notifyAboutNewWorker(
-        registration.installing,
-        config
-      );
-    })
-    .catch((error) => {
-      console.error('Error during service worker registration:', error);
-    });
-}
-
-export function register(config) {
-  if (!isSupportedServiceWorker) {
-    return;
   }
 
-  // Only register in production
-  if (import.meta.env.MODE !== 'production') {
-    log('Service worker registration skipped in development mode');
-    return;
-  }
+  serviceWorker.addEventListener('controllerchange', reloadOnUpdate);
 
-  window.addEventListener('load', () => {
-    const swUrl = `${import.meta.env.BASE_URL_PATH || ''}/sw.js`;
-
-    if (isLocalhost) {
-      // Check if service worker exists
-      fetch(swUrl, { headers: { 'Service-Worker': 'script' } })
-        .then((response) => {
-          const contentType = response.headers.get('content-type') || '';
-          if (response.status === 404 || contentType.indexOf('javascript') === -1) {
-            log('Service worker not found');
-            navigator.serviceWorker.ready
-              .then(registration => registration.unregister())
-              .then(() => location.reload());
-          } else {
-            registerValidSW(swUrl, config);
-          }
-        })
-        .catch(() => {
-          log('No internet connection found. App is running in offline mode.');
-        });
-    } else {
-      registerValidSW(swUrl, config);
-    }
-  });
-}
-
-export function unregister() {
-  if (isSupportedServiceWorker) {
-    navigator.serviceWorker.ready
-      .then(registration => registration.unregister())
-      .catch(error => console.error(error.message));
+  try {
+    const registration = await serviceWorker.register(swUrl.href, { updateViaCache: 'none' });
+    window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        registration.update().catch(() => {});
+      }
+    }, UPDATE_INTERVAL_MS);
+  } catch (error) {
+    serviceWorker.removeEventListener('controllerchange', reloadOnUpdate);
+    console.error('Error during service worker registration:', error);
   }
 }
