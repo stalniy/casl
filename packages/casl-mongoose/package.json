@@ -51,7 +51,7 @@
     "@types/node": "^26.0.0",
     "chai": "^6.0.0",
     "chai-spies": "^1.1.0",
-    "mongoose": "^9.5.0"
+    "mongoose": "^9.12.2"
   },
   "files": [
     "dist"
