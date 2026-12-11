@@ -34,7 +34,7 @@
     "markdown-it-attrs": "^5.0.1",
     "markdown-it-highlightjs": "^4.3.0",
     "markdown-it-include": "^2.0.0",
-    "puppeteer": "^25.5.0",
+    "puppeteer": "^26.0.0",
     "rollup-plugin-content": "0.8.3",
     "vite": "^8.3.4",
     "vite-plugin-pwa": "^2.0.0",
