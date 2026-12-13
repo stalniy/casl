@@ -2,74 +2,66 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { fixture as analyticsFixture } from './analyticsFixture.mjs';
 
 const component = readFileSync(new URL('../src/components/QuickSearch.js', import.meta.url), 'utf8')
   .replace(/^import .*;\n/gm, '')
   .replace('export default class QuickSearch', 'globalThis.QuickSearch = class QuickSearch');
-const analytics = readFileSync(new URL('../src/services/analytics.js', import.meta.url), 'utf8')
-  .replaceAll('process.env.UMAMI_ID', '"test-website"')
-  .replaceAll('export function ', 'function ');
 const page = { doc: { id: 'guide/intro', title: 'Introduction', categories: ['guide'], headings: [{ id: 'first', title: 'First steps' }] }, hints: {} };
 
-function fixture(search, choice = 'accepted') {
-  const events = [];
+function fixture(search, choice = 'enabled') {
+  const f = analyticsFixture({ preference: choice });
+  f.ready(); f.load(); f.events.length = 0;
   const queries = [];
-  const context = vm.createContext({
+  Object.assign(f.context, {
     LitElement: class {
       dispatchEvent() {}
       shadowRoot = { querySelector: () => ({ close() {} }) };
     },
     html: () => '', css: () => '', debounce: fn => fn,
     navigator: { platform: 'Linux' },
-    document: { body: { style: { overflow: '' } } },
-    CustomEvent: class {},
-    localStorage: {
-      getItem: () => JSON.stringify({ version: 1, choice, timestamp: Date.now() }),
-      setItem() {},
-    },
-    window: { umami: { track: (name, data) => events.push({ name, ...data }) } },
     locale: () => 'en',
     content: () => ({ search: (...args) => { queries.push(args); return search(...args); } }),
   });
-  vm.runInContext(analytics + '\n' + component, context);
-  const instance = new context.QuickSearch();
+  vm.runInContext(component, f.context);
+  const instance = new f.context.QuickSearch();
   instance._open = true;
-  return { instance, events, queries };
+  return { instance, events: f.events, queries };
 }
 
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('tracks trimmed queries with page counts rather than expanded heading counts', async () => {
+test('searches trimmed queries without tracking successful results', async () => {
   const f = fixture(async () => [page]);
   f.instance.value = '  ability  ';
   await f.instance._search();
   assert.deepEqual(plain(f.queries), [['en', 'ability', { prefix: true }]]);
   assert.equal(f.instance._suggestions.length, 2);
-  assert.deepEqual(plain(f.events), [{ name: 'search', search_term: 'ability', result_count: 1 }]);
+  assert.deepEqual(f.events, []);
 });
 
-test('includes the examples suggestion in the Umami result count, as main does', async () => {
-  const f = fixture(async () => [page]);
+test('does not track queries matching the examples suggestion', async () => {
+  const f = fixture(async () => []);
   f.instance.value = 'ExAmP';
   await f.instance._search();
   assert.equal(f.instance._suggestions[0].url, 'https://github.com/stalniy/casl-examples');
-  assert.deepEqual(plain(f.events), [{ name: 'search', search_term: 'ExAmP', result_count: 2 }]);
+  assert.deepEqual(f.events, []);
 });
 
 test('tracks zero matches and presents recommendations', async () => {
   const f = fixture(async () => []);
   f.instance.value = 'nomatches';
   await f.instance._search();
-  assert.equal(f.events[0].result_count, 0);
+  assert.deepEqual(plain(f.events), [['search', { search_term: 'nomatches' }]]);
   assert.equal(f.instance._items().length, 4);
 });
 
-test('search works without consent but does not send analytics', async () => {
-  for (const choice of [null, 'rejected']) {
-    const f = fixture(async () => [page], choice);
+test('search works after opting out without sending analytics', async () => {
+  for (const choice of ['disabled']) {
+    const f = fixture(async () => [], choice);
     f.instance.value = 'ability';
     await f.instance._search();
-    assert.equal(f.instance._suggestions.length, 2);
+    assert.equal(f.instance._suggestions.length, 0);
     assert.equal(f.events.length, 0);
   }
 });
@@ -93,7 +85,7 @@ test('superseded and closed searches do not publish results or analytics', async
     const pending = f.instance._search();
     if (close) f.instance._close();
     else f.instance._requestId += 1;
-    resolve([page]);
+    resolve([]);
     await pending;
     assert.equal(f.instance._suggestions, null);
     assert.equal(f.events.length, 0);
@@ -109,4 +101,11 @@ test('search errors show a fallback without sending a successful search event', 
   assert.equal(f.instance._loading, false);
   assert.equal(f.instance._items().length, 4);
   assert.equal(f.events.length, 0);
+});
+
+test('zero-result query text is limited to 50 characters', async () => {
+  const f = fixture(async () => []);
+  f.instance.value = 'x'.repeat(80);
+  await f.instance._search();
+  assert.deepEqual(plain(f.events), [['search', { search_term: 'x'.repeat(50) }]]);
 });

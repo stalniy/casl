@@ -142,10 +142,9 @@ export default class QuickSearch extends LitElement {
         .some(term => 'example'.startsWith(term));
       if (matchesExamples) this._suggestions = [EXAMPLES, ...this._suggestions];
 
-      trackEvent('search', {
-        search_term: query,
-        result_count: results.length + Number(matchesExamples),
-      });
+      if (!this._suggestions.length) {
+        trackEvent('search', { search_term: query.slice(0, 50) });
+      }
     } catch {
       if (!this._open || requestId !== this._requestId) return;
       this._error = true;
