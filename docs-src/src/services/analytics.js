@@ -1,5 +1,4 @@
 const STORAGE_KEY = 'casl:analytics-preference';
-const LEGACY_KEY = 'casl:analytics-consent';
 const listeners = new Set();
 
 let initialized = false;
@@ -123,7 +122,6 @@ export function setAnalyticsEnabled(enabled) {
   const choice = enabled ? 'enabled' : 'disabled';
   try {
     window.localStorage.setItem(STORAGE_KEY, choice);
-    window.localStorage.removeItem(LEGACY_KEY);
   } catch {
     // Keep the in-memory preference when storage is unavailable.
   }
