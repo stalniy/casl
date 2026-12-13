@@ -4,6 +4,7 @@ import { mdCss, pageCss, codeCss } from '../styles';
 import I18nElement from './I18nElement';
 import { interpolate, locale } from '../services/i18n';
 import content from '../services/content';
+import router from '../services/router';
 import { setPageMeta } from '../services/meta';
 import { tryToNavigateElement, scrollToSectionIn } from '../hooks/scrollToSection';
 
@@ -26,6 +27,7 @@ export default class Page extends I18nElement {
     super();
 
     this._page = null;
+    this._loadVersion = 0;
     this.nav = [];
     this.name = null;
     this.vars = {};
@@ -35,22 +37,43 @@ export default class Page extends I18nElement {
 
   connectedCallback() {
     super.connectedCallback();
+    this._unwatchRouter = router.observe(() => this.requestUpdate());
     this.shadowRoot.addEventListener('click', (event) => {
       tryToNavigateElement(this.shadowRoot, event.target);
     }, false);
   }
 
+  disconnectedCallback() {
+    this._unwatchRouter?.();
+    super.disconnectedCallback();
+  }
+
   async updated(changed) {
     if (this._page === null || changed.has('name') || changed.has('type')) {
       await this.reload();
+    } else {
+      await this._publishContentReady(this._loadVersion);
     }
   }
 
   async reload() {
-    this._page = await content(this.type).load(locale(), this.name);
-    setPageMeta(this._page);
+    const loadVersion = ++this._loadVersion;
+    const page = await content(this.type).load(locale(), this.name);
+    if (loadVersion !== this._loadVersion || !this.isConnected) return;
+    this._page = page;
+    await this._publishContentReady(loadVersion);
+  }
+
+  async _publishContentReady(loadVersion) {
     await this.updateComplete;
+    if (!this._page || loadVersion !== this._loadVersion || !this.isConnected) return;
+    setPageMeta(this._page);
     scrollToSectionIn(this.shadowRoot);
+    this.dispatchEvent(new CustomEvent('content-ready', {
+      bubbles: true,
+      composed: true,
+      detail: { notFound: this.name === 'notfound' },
+    }));
   }
 
   _renderNav() {
