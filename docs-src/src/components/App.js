@@ -41,6 +41,7 @@ export default class App extends LitElement {
     super.connectedCallback();
     this._unwatch.push(router.observe((route) => {
       this._route = route.response;
+      this._routePath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       this._closeMenu();
     }, { initial: true }));
     this._unwatch.push(watchMedia('(min-width: 768px)', v => this._isMobile = !v));
@@ -57,8 +58,24 @@ export default class App extends LitElement {
     this._unwatch.forEach(unwatch => unwatch());
   }
 
-  updated() {
+  updated(changed) {
     this._menu = this._menu || this.shadowRoot.querySelector('menu-drawer');
+    if (this.ready && (changed.has('_route') || changed.has('ready'))) {
+      this.toggleAttribute('data-content-not-found', this._route.name === 'notFound');
+      if (this._route.name === 'home' || this.hasAttribute('data-content-not-found')) {
+        this.dispatchEvent(new Event('route-ready'));
+      }
+    }
+  }
+
+  async _publishReadiness(event) {
+    const source = event.composedPath()[0];
+    const routePath = this._routePath;
+    await this.updateComplete;
+    if (!source.isConnected || routePath !== this._routePath
+      || routePath !== `${window.location.pathname}${window.location.search}${window.location.hash}`) return;
+    this.toggleAttribute('data-content-not-found', event.detail?.notFound === true);
+    this.dispatchEvent(new Event('route-ready'));
   }
 
   _toggleMenu() {
@@ -122,7 +139,7 @@ export default class App extends LitElement {
     return html`
       <menu-drawer ?disabled="${!this._isMobile}">
         <div slot="menu">${this._renderDrawerMenu(sidebar)}</div>
-        <app-root
+        <app-root @content-ready="${this._publishReadiness}"
           theme="${this._isMobile ? 'mobile' : 'default'}"
           layout="${this._getLayout(!!sidebar)}"
           .menu="${menu}"
@@ -132,7 +149,6 @@ export default class App extends LitElement {
           ${cache(body.main || body)}
         </app-root>
       </menu-drawer>
-      <analytics-consent></analytics-consent>
     `;
   }
 }

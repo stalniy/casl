@@ -3,8 +3,8 @@ import { register } from './serviceWorker';
 import { initializeAnalytics } from './services/analytics.js';
 
 window.__isAppExecuted__ = true;
-initializeAnalytics();
-bootstrap('casl-docs');
+const app = bootstrap('casl-docs');
+initializeAnalytics(app);
 register();
 
 window.onShareThisLoaded = () => {
