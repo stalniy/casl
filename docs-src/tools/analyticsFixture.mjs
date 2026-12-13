@@ -12,7 +12,6 @@ export function fixture({ preference, signal = {}, blockedStorage = false, websi
   const localStorage = {
     getItem(key) { if (blockedStorage) throw Error('Blocked'); return storage.get(key) ?? null; },
     setItem(key, value) { if (blockedStorage) throw Error('Blocked'); storage.set(key, value); },
-    removeItem(key) { if (blockedStorage) throw Error('Blocked'); storage.delete(key); },
   };
   const context = vm.createContext({
     WEBSITE_ID: websiteId,
