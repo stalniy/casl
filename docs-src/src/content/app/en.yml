@@ -14,7 +14,7 @@ hero:
     Define permissions once.
     Enforce them everywhere.
   description: |-
-    Authorization across your frontend, backend, and database. One shared policy model, without additional infrastructure.
+    One authorization model for frontend, backend, and database. No extra infrastructure.
   integrations: Integrates with your stack
 copyright: !md |
   Released under the [**MIT License**](https://opensource.org/licenses/MIT)@{rel="nofollow"}
@@ -140,12 +140,12 @@ video:
   fallback: Open or download the video
 
 adoption:
-  title: By the numbers
+  title: Used by
   projectsTitle: From open source to enterprise
   githubDependents: GitHub repositories
   npmDependents: NPM packages
   description: !md |
-    Used by **2,000+** GitHub organizations and **dozens** of commercial applications.
+    **2,000+** GitHub organizations and **dozens** of commercial applications rely on CASL for authorization.
   contribute: Using CASL in production? Showcase your project
 
 
