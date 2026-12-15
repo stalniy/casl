@@ -3,7 +3,7 @@ title: Roles with persisted permissions
 categories: [cookbook]
 order: 25
 meta:
-  keywords: ~
+  keywords: policy
   description: ~
 ---
 
@@ -21,7 +21,7 @@ The application can be used by multiple users with different roles. Roles' permi
 
 In order to achieve this, we need to store permissions in the database.
 
-First of all, we need to gather all possible actions and subjects, in order to validate them before saving permission to the database.
+First of all, we need to gather all possible actions and subjects, in order to validate them before saving permission to the database. This is also known as policies.
 
 When all combinations of actions and subjects are known, we can create a table for `roles`. It should have at least 2 columns: `id` and `name`. Then we need to choose one of 2 options to connect roles with permissions:
 
@@ -112,7 +112,7 @@ exports.down = function(knex) {
 ```
 </details>
 
-and initial seed:
+and initial seed with policies per role:
 
 ```js @{data-filename="seeds/init.js"}
 exports.seed = async (knex) => {
@@ -145,7 +145,7 @@ exports.seed = async (knex) => {
 };
 ```
 
-> We used `${user.id}` in `conditions` property of permissions. This is just a placeholder which we will replace it later with the id of a particular user.
+> We used `${user.id}` in `conditions` property of permissions for member role. This is just a placeholder which we will replace later with the id of a particular user.
 
 Now, let's define all possible actions and subjects:
 
