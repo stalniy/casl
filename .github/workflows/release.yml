@@ -61,7 +61,7 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.source_sha }}
           persist-credentials: false
-      - uses: ./.github/actions/setup-deps
+      - uses: $/.github/actions/setup-deps
       - name: Prepare packages
         env:
           PATHS_RELEASED: ${{ needs.release.outputs.paths_released }}
