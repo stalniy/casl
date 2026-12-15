@@ -4,12 +4,18 @@ on:
   push:
     branches: [ability-6.x]
   workflow_dispatch:
+    inputs:
+      recover_mongoose_8_0_6:
+        description: Publish the missing @casl/mongoose@8.0.6 from its release tag
+        type: boolean
+        default: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     outputs:
-      paths_released: ${{ steps.release-pl.outputs.paths_released }}
+      paths_released: ${{ steps.recovery.outputs.paths_released || steps.release-pl.outputs.paths_released }}
+      source_sha: ${{ steps.recovery.outputs.source_sha || github.sha }}
     permissions:
       contents: write
       issues: write
@@ -20,11 +26,30 @@ jobs:
           persist-credentials: false
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release-pl
+        if: ${{ !inputs.recover_mongoose_8_0_6 }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           target-branch: ${{ github.ref_name }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+      - name: Select missing Mongoose release
+        id: recovery
+        if: ${{ inputs.recover_mongoose_8_0_6 }}
+        env:
+          RELEASE_BRANCH: ${{ github.ref }}
+        run: | # shell
+          if [[ "$RELEASE_BRANCH" != refs/heads/ability-6.x ]]; then
+            echo "::error::Run recovery from ability-6.x"
+            exit 1
+          fi
+          git fetch --no-tags origin refs/tags/@casl/mongoose@8.0.6
+          source_sha=$(git rev-parse 'FETCH_HEAD^{commit}')
+          if [[ "$source_sha" != 8e5a5819d3cd6954089e290e34f4e9d97e4c6f93 ]]; then
+            echo "::error::Mongoose release tag does not match the original release commit"
+            exit 1
+          fi
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo 'paths_released=["packages/casl-mongoose"]' >> "$GITHUB_OUTPUT"
   build:
     runs-on: ubuntu-latest
     needs: release
@@ -34,8 +59,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.release.outputs.source_sha }}
           persist-credentials: false
-      - uses: $/.github/actions/setup-deps
+      - uses: ./.github/actions/setup-deps
       - name: Prepare packages
         env:
           PATHS_RELEASED: ${{ needs.release.outputs.paths_released }}
@@ -64,13 +90,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.release.outputs.source_sha }}
           persist-credentials: false
       - name: Verify release commit
         shell: bash
         run: | # shell
           git fetch --no-tags origin ability-6.x
 
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/ability-6.x; then
+          if ! git merge-base --is-ancestor HEAD origin/ability-6.x; then
             echo "::error::Release commit is not on ability-6.x"
             exit 1
           fi
@@ -90,5 +117,5 @@ jobs:
           PATHS_RELEASED: ${{ needs.release.outputs.paths_released }}
         run: | # shell
           while IFS= read -r p; do
-            npm publish "$GITHUB_WORKSPACE/release-packages/${p##*/}.tgz" --tag "$RELEASE_DIST_TAG" --ignore-scripts
+            npm publish "$GITHUB_WORKSPACE/release-packages/${p##*/}.tgz" --tag "$RELEASE_DIST_TAG" --ignore-scripts --provenance
           done < <(jq -r '.[]' <<<"$PATHS_RELEASED")
