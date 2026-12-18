@@ -34,8 +34,8 @@
   <noscript>
     <style>#prerender-fallback:not([hidden]){display:block}</style>
   </noscript>
-  <script type="module" crossorigin="" src="/v7/assets/index-DAKlLQAA.js"></script>
-  <meta name="casl-build" content="5023411">
+  <script type="module" crossorigin="" src="/v7/assets/index-Qv3MhIsE.js"></script>
+  <meta name="casl-build" content="21f4a5d">
 <link rel="alternate" type="text/markdown" href="/v7/en/package/casl-mongoose/index.md"></head>
 <body>
   <div id="prerender-fallback"><div class="prerender-navigation"><nav role="navigation" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
@@ -634,10 +634,10 @@ app.<span class="hljs-title function_">get</span>(<span class="hljs-string">'/ap
   <span class="hljs-comment">/** custom implementation of returning all fields */</span>
 };
 
-<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> accessibleFieldsBy&lt;T <span class="hljs-keyword">extends</span> <span class="hljs-title class_">AnyMongoAbility</span>&gt;(
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">accessibleFieldsBy</span>&lt;T <span class="hljs-keyword">extends</span> <span class="hljs-title class_">AnyMongoAbility</span>&gt;(<span class="hljs-params">
   <span class="hljs-attr">ability</span>: T,
   <span class="hljs-attr">action</span>: <span class="hljs-title class_">Parameters</span>&lt;T[<span class="hljs-string">'rulesFor'</span>]&gt;[<span class="hljs-number">0</span>] = <span class="hljs-string">'read'</span>
-): <span class="hljs-title class_">AccessibleFields</span>&lt;<span class="hljs-title class_">Extract</span>&lt;<span class="hljs-title class_">Generics</span>&lt;T&gt;[<span class="hljs-string">'abilities'</span>], <span class="hljs-built_in">unknown</span>[]&gt;[<span class="hljs-number">1</span>]&gt; {
+</span>): <span class="hljs-title class_">AccessibleFields</span>&lt;<span class="hljs-title class_">Extract</span>&lt;<span class="hljs-title class_">Generics</span>&lt;T&gt;[<span class="hljs-string">'abilities'</span>], <span class="hljs-built_in">unknown</span>[]&gt;[<span class="hljs-number">1</span>]&gt; {
   <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">AccessibleFields</span>(ability, action, getSubjectTypeAllFieldsExtractor);
 }
 </code></pre>
