@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.1.5](https://github.com/stalniy/casl/compare/@casl/ability@7.1.4...@casl/ability@7.1.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @ucast/js to v5 ([#1458](https://github.com/stalniy/casl/issues/1458)) ([69c7aaa](https://github.com/stalniy/casl/commit/69c7aaa8c4b1a29b065672a4eea42605598c3358))
+
 ## [7.1.4](https://github.com/stalniy/casl/compare/@casl/ability@7.1.3...@casl/ability@7.1.4) (2026-12-01)
 
 
