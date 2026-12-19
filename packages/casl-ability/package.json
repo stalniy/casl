@@ -62,6 +62,6 @@
     "dist"
   ],
   "dependencies": {
-    "@ucast/mongo2js": "^2.0.0"
+    "@ucast/mongo2js": "^3.0.0"
   }
 }
