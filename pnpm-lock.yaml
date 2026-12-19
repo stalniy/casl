@@ -29,8 +29,8 @@ importers:
         specifier: ^26.0.0
         version: 26.6.12
       '@ucast/js':
-        specifier: ^4.0.1
-        version: 4.0.1
+        specifier: ^5.0.0
+        version: 5.0.0
       chai:
         specifier: ^6.0.0
         version: 6.3.0
@@ -116,8 +116,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       '@ucast/js':
-        specifier: ^4.0.1
-        version: 4.0.1
+        specifier: ^5.0.0
+        version: 5.0.0
     devDependencies:
       '@casl/ability':
         specifier: workspace:*
@@ -1533,6 +1533,9 @@ packages:
 
   '@ucast/js@4.0.1':
     resolution: {integrity: sha512-9O5xPBvwEWQk2WvO69Eh2WJB8QljVZ2vRVdFvfnKjlZwWXcYxp1lqLBhwXBU1AtuSgCvKhJPkXdjKJggUmAmQQ==}
+
+  '@ucast/js@5.0.0':
+    resolution: {integrity: sha512-TRyeahs0sJQXWCCj5NNbQgXKqthFz6YEHZTm2EaIOTnAnH+hQlrISTOHTeHrejCaMn2XiiLoE9GKsC53XXFDPw==}
 
   '@ucast/mongo2js@2.0.0':
     resolution: {integrity: sha512-vNBZzRnsfLr/TSxEoxz6W6hHQ5tmWsfEeC0nCq5z8RezC1AqIRy3cfHm8AGvlGtcn+cTSFQcZremfqnz6wm+nQ==}
@@ -5590,6 +5593,10 @@ snapshots:
   '@ucast/core@2.0.0': {}
 
   '@ucast/js@4.0.1':
+    dependencies:
+      '@ucast/core': 2.0.0
+
+  '@ucast/js@5.0.0':
     dependencies:
       '@ucast/core': 2.0.0
 
