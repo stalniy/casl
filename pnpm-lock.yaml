@@ -16,8 +16,8 @@ importers:
   packages/casl-ability:
     dependencies:
       '@ucast/mongo2js':
-        specifier: ^2.0.0
-        version: 2.0.0
+        specifier: ^3.0.0
+        version: 3.0.0
     devDependencies:
       '@casl/dx':
         specifier: workspace:^
@@ -1531,14 +1531,11 @@ packages:
   '@ucast/core@2.0.0':
     resolution: {integrity: sha512-4XVx6LzPXZGvnZO5jp39cm/G4UvuwvEdtmg+9+4+zl6uFkCcB7UJacvtMYeBE56GJVT99Zqy6Pii7dGJq3Kz9Q==}
 
-  '@ucast/js@4.0.1':
-    resolution: {integrity: sha512-9O5xPBvwEWQk2WvO69Eh2WJB8QljVZ2vRVdFvfnKjlZwWXcYxp1lqLBhwXBU1AtuSgCvKhJPkXdjKJggUmAmQQ==}
-
   '@ucast/js@5.0.0':
     resolution: {integrity: sha512-TRyeahs0sJQXWCCj5NNbQgXKqthFz6YEHZTm2EaIOTnAnH+hQlrISTOHTeHrejCaMn2XiiLoE9GKsC53XXFDPw==}
 
-  '@ucast/mongo2js@2.0.0':
-    resolution: {integrity: sha512-vNBZzRnsfLr/TSxEoxz6W6hHQ5tmWsfEeC0nCq5z8RezC1AqIRy3cfHm8AGvlGtcn+cTSFQcZremfqnz6wm+nQ==}
+  '@ucast/mongo2js@3.0.0':
+    resolution: {integrity: sha512-3imr10kKN3EF0rl+Gits0gx9GiWc6LXtX0TbwQa6CFNT3CZvBMSmVfXWY+YiEg/7JSfvCyoG04thtSojeFpDuw==}
 
   '@ucast/mongo@3.0.0':
     resolution: {integrity: sha512-kwuSH+kdB4GCR0LGhy/PEDm4PCflur89AlK82kNiYD0FvsA8A/p+0sx7m+/R8mMFAlmlkAd3VXp7sM/cLLYWYg==}
@@ -5592,18 +5589,14 @@ snapshots:
 
   '@ucast/core@2.0.0': {}
 
-  '@ucast/js@4.0.1':
-    dependencies:
-      '@ucast/core': 2.0.0
-
   '@ucast/js@5.0.0':
     dependencies:
       '@ucast/core': 2.0.0
 
-  '@ucast/mongo2js@2.0.0':
+  '@ucast/mongo2js@3.0.0':
     dependencies:
       '@ucast/core': 2.0.0
-      '@ucast/js': 4.0.1
+      '@ucast/js': 5.0.0
       '@ucast/mongo': 3.0.0
 
   '@ucast/mongo@3.0.0':
