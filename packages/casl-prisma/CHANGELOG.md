@@ -9,6 +9,13 @@ All notable changes to this project will be documented in this file.
 
 * adds prisma7 support ([#1087](https://github.com/stalniy/casl/issues/1087)) ([8e818c2](https://github.com/stalniy/casl/commit/8e818c297592eea78f038dbabd9d03fef36fd57e))
 
+## [2.2.2](https://github.com/stalniy/casl/compare/@casl/prisma@2.2.1...@casl/prisma@2.2.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @ucast/js to v5 ([#1458](https://github.com/stalniy/casl/issues/1458)) ([69c7aaa](https://github.com/stalniy/casl/commit/69c7aaa8c4b1a29b065672a4eea42605598c3358))
+
 ## [2.2.1](https://github.com/stalniy/casl/compare/@casl/prisma@2.2.0...@casl/prisma@2.2.1) (2026-12-01)
 
 
